@@ -1,0 +1,617 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2580
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fnil\fcharset0 AppleColorEmoji;\f2\fnil\fcharset0 LucidaGrande;
+\f3\fnil\fcharset77 ZapfDingbatsITC;\f4\fnil\fcharset0 .SFNS-Regular;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!doctype html>\
+<html lang="vi" class="h-full">\
+ <head>\
+  <meta charset="UTF-8">\
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+  <title>Tr\uc0\u7855 c Nghi\u7879 m \u272 \'fang Sai - Hydrocarbon Th\u417 m</title>\
+  <script src="https://cdn.tailwindcss.com"></script>\
+  <script src="/_sdk/element_sdk.js"></script>\
+  <script src="/_sdk/data_sdk.js"></script>\
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet">\
+  <style>\
+    body \{\
+      box-sizing: border-box;\
+    \}\
+    * \{\
+      font-family: 'Quicksand', sans-serif;\
+    \}\
+    .chemical-formula \{\
+      font-family: 'Times New Roman', serif;\
+    \}\
+    .correct-answer \{\
+      animation: correctPulse 0.5s ease-out;\
+    \}\
+    .wrong-answer \{\
+      animation: wrongShake 0.5s ease-out;\
+    \}\
+    @keyframes correctPulse \{\
+      0% \{ transform: scale(1); \}\
+      50% \{ transform: scale(1.05); \}\
+      100% \{ transform: scale(1); \}\
+    \}\
+    @keyframes wrongShake \{\
+      0%, 100% \{ transform: translateX(0); \}\
+      20%, 60% \{ transform: translateX(-5px); \}\
+      40%, 80% \{ transform: translateX(5px); \}\
+    \}\
+    .fade-in \{\
+      animation: fadeIn 0.3s ease-out;\
+    \}\
+    @keyframes fadeIn \{\
+      from \{ opacity: 0; transform: translateY(10px); \}\
+      to \{ opacity: 1; transform: translateY(0); \}\
+    \}\
+    .bubble \{\
+      position: absolute;\
+      border-radius: 50%;\
+      background: rgba(255,255,255,0.1);\
+      animation: float 6s infinite ease-in-out;\
+    \}\
+    @keyframes float \{\
+      0%, 100% \{ transform: translateY(0) rotate(0deg); \}\
+      50% \{ transform: translateY(-20px) rotate(180deg); \}\
+    \}\
+  </style>\
+  <style>@view-transition \{ navigation: auto; \}</style>\
+ </head>\
+ <body class="h-full">\
+  <div id="app" class="h-full overflow-auto" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);"><!-- Decorative bubbles -->\
+   <div class="bubble" style="width: 60px; height: 60px; top: 10%; left: 5%; animation-delay: 0s;"></div>\
+   <div class="bubble" style="width: 40px; height: 40px; top: 60%; left: 90%; animation-delay: 2s;"></div>\
+   <div class="bubble" style="width: 80px; height: 80px; top: 80%; left: 10%; animation-delay: 4s;"></div><!-- Login Screen -->\
+   <div id="loginScreen" class="min-h-full flex items-center justify-center p-4">\
+    <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 max-w-md w-full shadow-2xl border border-white/20">\
+     <div class="text-center mb-8">\
+      <div class="text-6xl mb-4">\
+       
+\f1 \uc0\u55358 \u56810 
+\f0 \
+      </div>\
+      <h1 id="gameTitle" class="text-3xl font-bold text-white mb-2">Tr\uc0\u7855 c Nghi\u7879 m \u272 \'fang - Sai</h1>\
+      <p class="text-cyan-300 text-lg">Hydrocarbon Th\uc0\u417 m</p>\
+     </div>\
+     <p id="welcomeMsg" class="text-white/80 text-center mb-6">Ch\'e0o m\uc0\u7915 ng em \u273 \u7871 n v\u7899 i b\'e0i ki\u7875 m tra! H\'e3y nh\u7853 p t\'ean \u273 \u7875  b\u7855 t \u273 \u7847 u nh\'e9.</p>\
+     <div class="space-y-4"><input type="text" id="playerName" placeholder="Nh\uc0\u7853 p t\'ean c\u7911 a em..." class="w-full px-5 py-4 rounded-xl bg-white/20 border border-white/30 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-cyan-400 text-lg"> <button id="startBtn" onclick="startGame()" class="w-full py-4 bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-bold rounded-xl text-lg hover:from-cyan-600 hover:to-blue-600 transition-all transform hover:scale-105 shadow-lg"> 
+\f1 \uc0\u55357 \u56960 
+\f0  B\uc0\u7855 t \u273 \u7847 u ch\u417 i </button> <button onclick="showLeaderboard()" class="w-full py-3 bg-white/10 text-white font-semibold rounded-xl hover:bg-white/20 transition-all border border-white/30"> 
+\f1 \uc0\u55356 \u57286 
+\f0  Xem b\uc0\u7843 ng x\u7871 p h\u7841 ng </button>\
+     </div>\
+    </div>\
+   </div><!-- Game Screen -->\
+   <div id="gameScreen" class="hidden min-h-full p-4">\
+    <div class="max-w-4xl mx-auto"><!-- Header -->\
+     <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-4 mb-4 flex justify-between items-center border border-white/20">\
+      <div class="flex items-center gap-3"><span class="text-2xl">
+\f1 \uc0\u55357 \u56420 
+\f0 </span> <span id="displayName" class="text-white font-semibold text-lg"></span>\
+      </div>\
+      <div class="flex items-center gap-4">\
+       <div class="bg-green-500/20 px-4 py-2 rounded-full"><span class="text-green-400 font-bold">
+\f2 \uc0\u10003 
+\f0  <span id="correctCount">0</span></span>\
+       </div>\
+       <div class="bg-red-500/20 px-4 py-2 rounded-full"><span class="text-red-400 font-bold">
+\f3 \uc0\u10007 
+\f0  <span id="wrongCount">0</span></span>\
+       </div>\
+      </div>\
+     </div><!-- Progress Bar -->\
+     <div class="bg-white/10 rounded-full h-3 mb-6 overflow-hidden">\
+      <div id="progressBar" class="h-full bg-gradient-to-r from-cyan-500 to-blue-500 transition-all duration-500" style="width: 0%"></div>\
+     </div><!-- Questions Container -->\
+     <div id="questionsContainer" class="space-y-4"></div><!-- Finish Button -->\
+     <div id="finishSection" class="hidden mt-6 text-center"><button onclick="finishGame()" class="px-8 py-4 bg-gradient-to-r from-green-500 to-emerald-500 text-white font-bold rounded-xl text-xl hover:from-green-600 hover:to-emerald-600 transition-all transform hover:scale-105 shadow-lg"> 
+\f1 \uc0\u9989 
+\f0  Ho\'e0n th\'e0nh &amp; Xem k\uc0\u7871 t qu\u7843  </button>\
+     </div>\
+    </div>\
+   </div><!-- Result Screen -->\
+   <div id="resultScreen" class="hidden min-h-full flex items-center justify-center p-4">\
+    <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 max-w-lg w-full shadow-2xl border border-white/20 text-center">\
+     <div id="resultEmoji" class="text-8xl mb-4">\
+      
+\f1 \uc0\u55356 \u57225 
+\f0 \
+     </div>\
+     <h2 class="text-3xl font-bold text-white mb-2">K\uc0\u7871 t qu\u7843  c\u7911 a em</h2>\
+     <p id="resultName" class="text-cyan-300 text-xl mb-6"></p>\
+     <div class="bg-white/10 rounded-2xl p-6 mb-6">\
+      <div class="text-6xl font-bold text-white mb-2">\
+       <span id="finalScore">0</span>/<span id="totalQuestions">10</span>\
+      </div>\
+      <p class="text-white/70">c\'e2u tr\uc0\u7843  l\u7901 i \u273 \'fang</p>\
+      <div id="scorePercent" class="text-2xl font-semibold text-cyan-400 mt-2"></div>\
+     </div>\
+     <div class="space-y-3"><button onclick="playAgain()" class="w-full py-4 bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-bold rounded-xl text-lg hover:from-cyan-600 hover:to-blue-600 transition-all"> 
+\f1 \uc0\u55357 \u56580 
+\f0  Ch\uc0\u417 i l\u7841 i </button> <button onclick="showLeaderboard()" class="w-full py-3 bg-white/10 text-white font-semibold rounded-xl hover:bg-white/20 transition-all border border-white/30"> 
+\f1 \uc0\u55356 \u57286 
+\f0  Xem b\uc0\u7843 ng x\u7871 p h\u7841 ng </button>\
+     </div>\
+    </div>\
+   </div><!-- Leaderboard Screen -->\
+   <div id="leaderboardScreen" class="hidden min-h-full p-4">\
+    <div class="max-w-2xl mx-auto">\
+     <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-6 shadow-2xl border border-white/20">\
+      <div class="text-center mb-6">\
+       <div class="text-5xl mb-2">\
+        
+\f1 \uc0\u55356 \u57286 
+\f0 \
+       </div>\
+       <h2 class="text-3xl font-bold text-white">B\uc0\u7843 ng X\u7871 p H\u7841 ng</h2>\
+      </div>\
+      <div id="leaderboardList" class="space-y-3 mb-6 max-h-96 overflow-auto"><!-- Leaderboard items will be inserted here -->\
+      </div><button onclick="backToHome()" class="w-full py-4 bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-bold rounded-xl text-lg hover:from-cyan-600 hover:to-blue-600 transition-all"> 
+\f2 \uc0\u8592 
+\f0  Quay l\uc0\u7841 i </button>\
+     </div>\
+    </div>\
+   </div>\
+  </div>\
+  <script>\
+    // Questions data\
+    const questions = [\
+      \{\
+        id: 1,\
+        statement: '\uc0\u7902  \u273 i\u7873 u ki\u7879 n th\u432 \u7901 ng, Benzene l\'e0 ch\u7845 t kh\'ed kh\'f4ng m\'e0u?',\
+        answer: false,\
+        explanation: 'Benzene l\'e0 ch\uc0\u7845 t l\u7887 ng \u7903  \u273 i\u7873 u ki\u7879 n th\u432 \u7901 ng. Ch\u7881  c\'e1c alkane c\'f3 ph\'e2n t\u7917  kh\u7889 i nh\u7887  (C\u8321 -C\u8324 ) m\u7899 i \u7903  th\u7875  kh\'ed.'\
+      \},\
+      \{\
+        id: 2,\
+        statement: 'Toluene c\'f2n c\'f3 t\'ean g\uc0\u7885 i kh\'e1c l\'e0 Methylbenzene?',\
+        answer: true,\
+        explanation: '\uc0\u272 \'fang! Methylbenzene l\'e0 t\'ean thay th\u7871  (IUPAC) c\u7911 a Toluene.'\
+      \},\
+      \{\
+        id: 3,\
+        statement: 'H\uc0\u7847 u h\u7871 t c\'e1c hydrocarbon th\u417 m \u273 \u7873 u tan t\u7889 t trong n\u432 \u7899 c?',\
+        answer: false,\
+        explanation: 'Sai! Hydrocarbon th\uc0\u417 m kh\'f4ng tan trong n\u432 \u7899 c v\'ec kh\'f4ng ph\'e2n c\u7921 c. Ch\'fang ch\u7881  tan trong dung m\'f4i h\u7919 u c\u417 .'\
+      \},\
+      \{\
+        id: 4,\
+        statement: 'G\uc0\u7889 c C\u8326 H\u8325 - c\'f3 t\'ean g\u7885 i l\'e0 g\u7889 c Benzyl?',\
+        answer: false,\
+        explanation: 'Sai! C\uc0\u8326 H\u8325 - l\'e0 g\u7889 c Phenyl. C\'f2n Benzyl l\'e0 C\u8326 H\u8325 -CH\u8322 - (c\'f3 th\'eam nh\'f3m -CH\u8322 -).'\
+      \},\
+      \{\
+        id: 5,\
+        statement: 'Naphthalene (b\uc0\u259 ng phi\u7871 n) c\'f3 kh\u7843  n\u259 ng th\u259 ng hoa (chuy\u7875 n t\u7915  r\u7855 n sang h\u417 i kh\'f4ng qua l\u7887 ng)?',\
+        answer: true,\
+        explanation: '\uc0\u272 \'fang! \u272 \'e2y l\'e0 t\'ednh ch\u7845 t \u273 \u7863 c tr\u432 ng gi\'fap naphthalene \u273 \u432 \u7907 c d\'f9ng l\'e0m vi\'ean ch\u7889 ng gi\'e1n, c\'f4n tr\'f9ng.'\
+      \},\
+      \{\
+        id: 6,\
+        statement: '6 nguy\'ean t\uc0\u7917  Carbon trong ph\'e2n t\u7917  Benzene c\'f9ng n\u7857 m tr\'ean m\u7897 t m\u7863 t ph\u7859 ng t\u7841 o th\'e0nh h\'ecnh l\u7909 c gi\'e1c \u273 \u7873 u?',\
+        answer: true,\
+        explanation: '\uc0\u272 \'fang! \u272 \'e2y l\'e0 c\u7845 u tr\'fac ph\u7859 ng \u273 \u7863 c tr\u432 ng c\u7911 a v\'f2ng benzene v\u7899 i c\'e1c li\'ean k\u7871 t \u273 \u7873 u nhau.'\
+      \},\
+      \{\
+        id: 7,\
+        statement: 'Styrene (C\uc0\u8328 H\u8328 ) l\'e0 m\u7897 t ch\u7845 t thu\u7897 c d\'e3y \u273 \u7891 ng \u273 \u7859 ng c\u7911 a Benzene?',\
+        answer: false,\
+        explanation: 'Sai! \uc0\u272 \u7891 ng \u273 \u7859 ng c\u7911 a Benzene c\'f3 c\'f4ng th\u7913 c C
+\f4 \uc0\u8345 
+\f0 H\uc0\u8322 
+\f4 \uc0\u8345 
+\f0 \uc0\u8331 \u8326 . Styrene (C\u8328 H\u8328 ) c\'f3 nh\'e1nh ch\u7913 a n\u7889 i \u273 \'f4i C=C, kh\'f4ng thu\u7897 c d\'e3y n\'e0y.'\
+      \},\
+      \{\
+        id: 8,\
+        statement: 'Benzene nh\uc0\u7865  h\u417 n n\u432 \u7899 c n\'ean khi cho v\'e0o n\u432 \u7899 c s\u7869  n\u7893 i l\'ean tr\'ean b\u7873  m\u7863 t?',\
+        answer: true,\
+        explanation: '\uc0\u272 \'fang! Benzene c\'f3 kh\u7889 i l\u432 \u7907 ng ri\'eang d = 0,88 g/cm\'b3 < 1, n\'ean n\u7893 i tr\'ean n\u432 \u7899 c.'\
+      \},\
+      \{\
+        id: 9,\
+        statement: 'Hydrocarbon th\uc0\u417 m c\'f3 nhi\u7873 u trong nh\u7921 a than \u273 \'e1 v\'e0 d\u7847 u m\u7887 ?',\
+        answer: true,\
+        explanation: '\uc0\u272 \'fang! \u272 \'e2y l\'e0 tr\u7841 ng th\'e1i t\u7921  nhi\'ean v\'e0 ngu\u7891 n cung c\u7845 p ch\'ednh c\u7911 a hydrocarbon th\u417 m.'\
+      \},\
+      \{\
+        id: 10,\
+        statement: 'C\'e1c hydrocarbon th\uc0\u417 m th\u432 \u7901 ng c\'f3 m\'f9i \u273 \u7863 c tr\u432 ng v\'e0 v\'f4 h\u7841 i (kh\'f4ng \u273 \u7897 c) \u273 \u7889 i v\u7899 i s\u7913 c kh\u7887 e con ng\u432 \u7901 i?',\
+        answer: false,\
+        explanation: 'Sai! D\'f9 c\'f3 "m\'f9i th\uc0\u417 m" nh\u432 ng \u273 a s\u7889  (nh\u432  Benzene, Toluene) \u273 \u7873 u c\'f3 t\'ednh \u273 \u7897 c h\u7841 i.'\
+      \}\
+    ];\
+\
+    // Game state\
+    let currentPlayer = '';\
+    let answers = \{\};\
+    let leaderboardData = [];\
+\
+    const defaultConfig = \{\
+      game_title: 'Tr\uc0\u7855 c Nghi\u7879 m \u272 \'fang - Sai',\
+      welcome_message: 'Ch\'e0o m\uc0\u7915 ng em \u273 \u7871 n v\u7899 i b\'e0i ki\u7875 m tra! H\'e3y nh\u7853 p t\'ean \u273 \u7875  b\u7855 t \u273 \u7847 u nh\'e9.',\
+      primary_color: '#06b6d4',\
+      secondary_color: '#1e3a5f',\
+      text_color: '#ffffff',\
+      accent_color: '#22d3ee',\
+      surface_color: '#ffffff1a'\
+    \};\
+\
+    let config = \{ ...defaultConfig \};\
+\
+    // Data SDK handler\
+    const dataHandler = \{\
+      onDataChanged(data) \{\
+        leaderboardData = data;\
+        if (document.getElementById('leaderboardScreen').classList.contains('hidden') === false) \{\
+          renderLeaderboard();\
+        \}\
+      \}\
+    \};\
+\
+    // Element SDK setup\
+    async function initApp() \{\
+      if (window.dataSdk) \{\
+        const result = await window.dataSdk.init(dataHandler);\
+        if (!result.isOk) \{\
+          console.error('Failed to initialize data SDK');\
+        \}\
+      \}\
+\
+      if (window.elementSdk) \{\
+        window.elementSdk.init(\{\
+          defaultConfig,\
+          onConfigChange: async (newConfig) => \{\
+            config = \{ ...defaultConfig, ...newConfig \};\
+            applyConfig();\
+          \},\
+          mapToCapabilities: (cfg) => (\{\
+            recolorables: [\
+              \{\
+                get: () => cfg.primary_color || defaultConfig.primary_color,\
+                set: (v) => \{ cfg.primary_color = v; window.elementSdk.setConfig(\{ primary_color: v \}); \}\
+              \},\
+              \{\
+                get: () => cfg.secondary_color || defaultConfig.secondary_color,\
+                set: (v) => \{ cfg.secondary_color = v; window.elementSdk.setConfig(\{ secondary_color: v \}); \}\
+              \},\
+              \{\
+                get: () => cfg.text_color || defaultConfig.text_color,\
+                set: (v) => \{ cfg.text_color = v; window.elementSdk.setConfig(\{ text_color: v \}); \}\
+              \},\
+              \{\
+                get: () => cfg.accent_color || defaultConfig.accent_color,\
+                set: (v) => \{ cfg.accent_color = v; window.elementSdk.setConfig(\{ accent_color: v \}); \}\
+              \},\
+              \{\
+                get: () => cfg.surface_color || defaultConfig.surface_color,\
+                set: (v) => \{ cfg.surface_color = v; window.elementSdk.setConfig(\{ surface_color: v \}); \}\
+              \}\
+            ],\
+            borderables: [],\
+            fontEditable: undefined,\
+            fontSizeable: undefined\
+          \}),\
+          mapToEditPanelValues: (cfg) => new Map([\
+            ['game_title', cfg.game_title || defaultConfig.game_title],\
+            ['welcome_message', cfg.welcome_message || defaultConfig.welcome_message]\
+          ])\
+        \});\
+      \}\
+\
+      applyConfig();\
+    \}\
+\
+    function applyConfig() \{\
+      document.getElementById('gameTitle').textContent = config.game_title || defaultConfig.game_title;\
+      document.getElementById('welcomeMsg').textContent = config.welcome_message || defaultConfig.welcome_message;\
+    \}\
+\
+    function showScreen(screenId) \{\
+      ['loginScreen', 'gameScreen', 'resultScreen', 'leaderboardScreen'].forEach(id => \{\
+        document.getElementById(id).classList.add('hidden');\
+      \});\
+      document.getElementById(screenId).classList.remove('hidden');\
+    \}\
+\
+    function startGame() \{\
+      const nameInput = document.getElementById('playerName');\
+      const name = nameInput.value.trim();\
+      \
+      if (!name) \{\
+        nameInput.style.border = '2px solid #ef4444';\
+        nameInput.placeholder = 'Vui l\'f2ng nh\uc0\u7853 p t\'ean c\u7911 a em!';\
+        return;\
+      \}\
+\
+      currentPlayer = name;\
+      answers = \{\};\
+      document.getElementById('displayName').textContent = name;\
+      document.getElementById('correctCount').textContent = '0';\
+      document.getElementById('wrongCount').textContent = '0';\
+      document.getElementById('progressBar').style.width = '0%';\
+      document.getElementById('finishSection').classList.add('hidden');\
+      \
+      renderQuestions();\
+      showScreen('gameScreen');\
+    \}\
+\
+    function renderQuestions() \{\
+      const container = document.getElementById('questionsContainer');\
+      container.innerHTML = '';\
+\
+      questions.forEach((q, index) => \{\
+        const questionDiv = document.createElement('div');\
+        questionDiv.className = 'bg-white/10 backdrop-blur-lg rounded-2xl p-5 border border-white/20 fade-in';\
+        questionDiv.style.animationDelay = `$\{index * 0.1\}s`;\
+        questionDiv.id = `question-$\{q.id\}`;\
+        \
+        questionDiv.innerHTML = `\
+          <div class="overflow-x-auto">\
+            <table class="w-full">\
+              <thead>\
+                <tr class="text-white/70 text-sm">\
+                  <th class="text-left py-2 px-2 w-16">C\'e2u</th>\
+                  <th class="text-left py-2 px-2">Nh\uc0\u7853 n \u273 \u7883 nh</th>\
+                  <th class="text-center py-2 px-2 w-20">\uc0\u272 \'fang</th>\
+                  <th class="text-center py-2 px-2 w-20">Sai</th>\
+                </tr>\
+              </thead>\
+              <tbody>\
+                <tr>\
+                  <td class="py-3 px-2">\
+                    <span class="bg-cyan-500/30 text-cyan-300 font-bold px-3 py-1 rounded-full text-lg">$\{q.id\}</span>\
+                  </td>\
+                  <td class="py-3 px-2 text-white text-base leading-relaxed">$\{q.statement\}</td>\
+                  <td class="py-3 px-2 text-center">\
+                    <button \
+                      id="true-$\{q.id\}"\
+                      onclick="selectAnswer($\{q.id\}, true)"\
+                      class="w-12 h-12 rounded-xl border-2 border-green-500/50 text-green-400 hover:bg-green-500/20 transition-all text-xl font-bold"\
+                      $\{answers[q.id] !== undefined ? 'disabled' : ''\}\
+                    >\
+                      $\{answers[q.id] === true ? '
+\f2 \uc0\u10003 
+\f0 ' : ''\}\
+                    </button>\
+                  </td>\
+                  <td class="py-3 px-2 text-center">\
+                    <button \
+                      id="false-$\{q.id\}"\
+                      onclick="selectAnswer($\{q.id\}, false)"\
+                      class="w-12 h-12 rounded-xl border-2 border-red-500/50 text-red-400 hover:bg-red-500/20 transition-all text-xl font-bold"\
+                      $\{answers[q.id] !== undefined ? 'disabled' : ''\}\
+                    >\
+                      $\{answers[q.id] === false ? '
+\f2 \uc0\u10003 
+\f0 ' : ''\}\
+                    </button>\
+                  </td>\
+                </tr>\
+              </tbody>\
+            </table>\
+          </div>\
+          <div id="feedback-$\{q.id\}" class="mt-4 hidden"></div>\
+        `;\
+        \
+        container.appendChild(questionDiv);\
+      \});\
+    \}\
+\
+    function selectAnswer(questionId, userAnswer) \{\
+      const question = questions.find(q => q.id === questionId);\
+      const isCorrect = userAnswer === question.answer;\
+      \
+      answers[questionId] = userAnswer;\
+\
+      // Update buttons\
+      const trueBtn = document.getElementById(`true-$\{questionId\}`);\
+      const falseBtn = document.getElementById(`false-$\{questionId\}`);\
+      \
+      trueBtn.disabled = true;\
+      falseBtn.disabled = true;\
+      \
+      if (userAnswer === true) \{\
+        trueBtn.innerHTML = '
+\f2 \uc0\u10003 
+\f0 ';\
+        trueBtn.classList.add(isCorrect ? 'bg-green-500' : 'bg-red-500');\
+        trueBtn.classList.add('text-white');\
+      \} else \{\
+        falseBtn.innerHTML = '
+\f2 \uc0\u10003 
+\f0 ';\
+        falseBtn.classList.add(isCorrect ? 'bg-green-500' : 'bg-red-500');\
+        falseBtn.classList.add('text-white');\
+      \}\
+\
+      // Show correct answer if wrong\
+      if (!isCorrect) \{\
+        if (question.answer === true) \{\
+          trueBtn.classList.add('bg-green-500/30', 'border-green-500');\
+        \} else \{\
+          falseBtn.classList.add('bg-green-500/30', 'border-green-500');\
+        \}\
+      \}\
+\
+      // Show feedback\
+      const feedbackDiv = document.getElementById(`feedback-$\{questionId\}`);\
+      feedbackDiv.classList.remove('hidden');\
+      feedbackDiv.innerHTML = `\
+        <div class="p-4 rounded-xl $\{isCorrect ? 'bg-green-500/20 border border-green-500/50' : 'bg-red-500/20 border border-red-500/50'\} fade-in">\
+          <div class="flex items-center gap-2 mb-2">\
+            <span class="text-2xl">$\{isCorrect ? '
+\f1 \uc0\u9989 
+\f0 ' : '
+\f1 \uc0\u10060 
+\f0 '\}</span>\
+            <span class="font-bold $\{isCorrect ? 'text-green-400' : 'text-red-400'\}">$\{isCorrect ? 'Ch\'ednh x\'e1c!' : 'Ch\uc0\u432 a \u273 \'fang r\u7891 i!'\}</span>\
+          </div>\
+          <p class="text-white/90 text-sm">
+\f1 \uc0\u55357 \u56481 
+\f0  $\{question.explanation\}</p>\
+        </div>\
+      `;\
+\
+      // Update animation\
+      const questionDiv = document.getElementById(`question-$\{questionId\}`);\
+      questionDiv.classList.add(isCorrect ? 'correct-answer' : 'wrong-answer');\
+\
+      // Update counts and progress\
+      updateProgress();\
+    \}\
+\
+    function updateProgress() \{\
+      const answered = Object.keys(answers).length;\
+      const correct = Object.values(answers).filter((ans, i) => \{\
+        const q = questions.find(q => q.id === parseInt(Object.keys(answers)[i]));\
+        return ans === questions[Object.keys(answers).indexOf(ans.toString()) + 1]?.answer;\
+      \}).length;\
+\
+      let correctCount = 0;\
+      let wrongCount = 0;\
+      \
+      Object.entries(answers).forEach(([qId, userAns]) => \{\
+        const question = questions.find(q => q.id === parseInt(qId));\
+        if (userAns === question.answer) \{\
+          correctCount++;\
+        \} else \{\
+          wrongCount++;\
+        \}\
+      \});\
+\
+      document.getElementById('correctCount').textContent = correctCount;\
+      document.getElementById('wrongCount').textContent = wrongCount;\
+      document.getElementById('progressBar').style.width = `$\{(answered / questions.length) * 100\}%`;\
+\
+      // Show finish button when all answered\
+      if (answered === questions.length) \{\
+        document.getElementById('finishSection').classList.remove('hidden');\
+      \}\
+    \}\
+\
+    async function finishGame() \{\
+      let correctCount = 0;\
+      Object.entries(answers).forEach(([qId, userAns]) => \{\
+        const question = questions.find(q => q.id === parseInt(qId));\
+        if (userAns === question.answer) \{\
+          correctCount++;\
+        \}\
+      \});\
+\
+      const percent = Math.round((correctCount / questions.length) * 100);\
+\
+      // Save to leaderboard\
+      if (window.dataSdk && leaderboardData.length < 999) \{\
+        const result = await window.dataSdk.create(\{\
+          player_name: currentPlayer,\
+          score: correctCount,\
+          total_questions: questions.length,\
+          completed_at: new Date().toISOString()\
+        \});\
+        \
+        if (!result.isOk) \{\
+          console.error('Failed to save score');\
+        \}\
+      \}\
+\
+      // Show results\
+      document.getElementById('resultName').textContent = currentPlayer;\
+      document.getElementById('finalScore').textContent = correctCount;\
+      document.getElementById('totalQuestions').textContent = questions.length;\
+      document.getElementById('scorePercent').textContent = `$\{percent\}%`;\
+      \
+      let emoji = '
+\f1 \uc0\u55356 \u57225 
+\f0 ';\
+      if (percent >= 90) emoji = '
+\f1 \uc0\u55356 \u57286 
+\f0 ';\
+      else if (percent >= 70) emoji = '
+\f1 \uc0\u55356 \u57119 
+\f0 ';\
+      else if (percent >= 50) emoji = '
+\f1 \uc0\u55357 \u56397 
+\f0 ';\
+      else emoji = '
+\f1 \uc0\u55357 \u56490 
+\f0 ';\
+      \
+      document.getElementById('resultEmoji').textContent = emoji;\
+\
+      showScreen('resultScreen');\
+    \}\
+\
+    function showLeaderboard() \{\
+      renderLeaderboard();\
+      showScreen('leaderboardScreen');\
+    \}\
+\
+    function renderLeaderboard() \{\
+      const container = document.getElementById('leaderboardList');\
+      \
+      if (leaderboardData.length === 0) \{\
+        container.innerHTML = `\
+          <div class="text-center text-white/60 py-8">\
+            <div class="text-4xl mb-2">
+\f1 \uc0\u55357 \u56522 
+\f0 </div>\
+            <p>Ch\uc0\u432 a c\'f3 ai ho\'e0n th\'e0nh game!</p>\
+            <p class="text-sm">H\'e3y l\'e0 ng\uc0\u432 \u7901 i \u273 \u7847 u ti\'ean nh\'e9!</p>\
+          </div>\
+        `;\
+        return;\
+      \}\
+\
+      // Sort by score (descending), then by date (newest first)\
+      const sorted = [...leaderboardData].sort((a, b) => \{\
+        if (b.score !== a.score) return b.score - a.score;\
+        return new Date(b.completed_at) - new Date(a.completed_at);\
+      \});\
+\
+      container.innerHTML = sorted.map((entry, index) => \{\
+        const percent = Math.round((entry.score / entry.total_questions) * 100);\
+        const medal = index === 0 ? '
+\f1 \uc0\u55358 \u56647 
+\f0 ' : index === 1 ? '
+\f1 \uc0\u55358 \u56648 
+\f0 ' : index === 2 ? '
+\f1 \uc0\u55358 \u56649 
+\f0 ' : `#$\{index + 1\}`;\
+        const date = new Date(entry.completed_at).toLocaleDateString('vi-VN');\
+        \
+        return `\
+          <div class="bg-white/10 rounded-xl p-4 flex items-center gap-4 $\{index < 3 ? 'border border-yellow-500/30' : ''\}">\
+            <div class="text-2xl w-10 text-center $\{index < 3 ? '' : 'text-white/50 text-lg font-bold'\}">$\{medal\}</div>\
+            <div class="flex-1">\
+              <div class="text-white font-semibold">$\{entry.player_name\}</div>\
+              <div class="text-white/50 text-sm">$\{date\}</div>\
+            </div>\
+            <div class="text-right">\
+              <div class="text-cyan-400 font-bold text-lg">$\{entry.score\}/$\{entry.total_questions\}</div>\
+              <div class="text-white/50 text-sm">$\{percent\}%</div>\
+            </div>\
+          </div>\
+        `;\
+      \}).join('');\
+    \}\
+\
+    function backToHome() \{\
+      showScreen('loginScreen');\
+    \}\
+\
+    function playAgain() \{\
+      document.getElementById('playerName').value = '';\
+      showScreen('loginScreen');\
+    \}\
+\
+    // Initialize\
+    initApp();\
+  </script>\
+ <script>(function()\{function c()\{var b=a.contentDocument||a.contentWindow.document;if(b)\{var d=b.createElement('script');d.innerHTML="window.__CF$cv$params=\{r:'9c2c2b3c868377c5',t:'MTc2OTIyMjQ1Ni4wMDAwMDA='\};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)\}\}if(document.body)\{var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else\{var e=document.onreadystatechange||function()\{\};document.onreadystatechange=function(b)\{e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())\}\}\}\})();</script></body>\
+</html>}
